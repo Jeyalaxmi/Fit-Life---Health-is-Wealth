@@ -1,0 +1,49 @@
+import 'package:flutter/material.dart';
+import '../notification_service.dart';
+
+class WaterScreen extends StatefulWidget {
+  @override
+  _WaterScreenState createState() => _WaterScreenState();
+}
+
+class _WaterScreenState extends State<WaterScreen> {
+  double progress = 0;
+  int streak = 0;
+
+  void addWater() {
+    setState(() {
+      progress += 0.2;
+      if (progress >= 1) {
+        progress = 1;
+        streak++;
+        NotificationService.showNotification(
+            "Goal Completed 🎉", "You finished your water target!");
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Water Tracker")),
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Center(
+            child: CircularProgressIndicator(
+              value: progress,
+              strokeWidth: 12,
+            ),
+          ),
+          SizedBox(height: 20),
+          Text("🔥 Streak: $streak days"),
+          SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: addWater,
+            child: Text("Drink Water"),
+          )
+        ],
+      ),
+    );
+  }
+}

@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+import 'dashboard_screen.dart';
+import 'exercise_screen.dart';
+import 'water_screen.dart';
+import 'profile_screen.dart';
+
+class HomeScreen extends StatefulWidget {
+  final VoidCallback toggleTheme;
+
+  HomeScreen({required this.toggleTheme});
+
+  @override
+  _HomeScreenState createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int index = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final pages = [
+      DashboardScreen(),
+      ExerciseScreen(),
+      WaterScreen(),
+      ProfileScreen(toggleTheme: widget.toggleTheme),
+    ];
+
+    return Scaffold(
+      body: pages[index],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: index,
+        selectedItemColor: Color(0xFF10B981),
+        onTap: (i) => setState(() => index = i),
+        items: [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+          BottomNavigationBarItem(icon: Icon(Icons.fitness_center), label: "Exercise"),
+          BottomNavigationBarItem(icon: Icon(Icons.water_drop), label: "Water"),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
+        ],
+      ),
+    );
+  }
+}

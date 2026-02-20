@@ -1,0 +1,36 @@
+import 'package:flutter/material.dart';
+import 'bmi_screen.dart';
+
+class ExerciseScreen extends StatelessWidget {
+  final exercises = [
+    "Jumping Jacks",
+    "Push Ups",
+    "Squats",
+    "Burpees",
+    "Plank",
+    "Lunges"
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Exercises")),
+      body: ListView.builder(
+        itemCount: exercises.length,
+        itemBuilder: (context, i) => Card(
+          child: ListTile(
+            title: Text(exercises[i]),
+            trailing: Icon(Icons.play_arrow),
+          ),
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        child: Icon(Icons.calculate),
+        onPressed: () {
+          Navigator.push(
+              context, MaterialPageRoute(builder: (_) => BMIScreen()));
+        },
+      ),
+    );
+  }
+}

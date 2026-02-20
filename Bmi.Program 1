@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+
+class BMIScreen extends StatefulWidget {
+  @override
+  _BMIScreenState createState() => _BMIScreenState();
+}
+
+class _BMIScreenState extends State<BMIScreen> {
+  final heightController = TextEditingController();
+  final weightController = TextEditingController();
+  double bmi = 0;
+
+  void calculate() {
+    double h = double.parse(heightController.text) / 100;
+    double w = double.parse(weightController.text);
+    setState(() {
+      bmi = w / (h * h);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("BMI Calculator")),
+      body: Padding(
+        padding: EdgeInsets.all(20),
+        child: Column(
+          children: [
+            TextField(controller: heightController, decoration: InputDecoration(labelText: "Height cm")),
+            TextField(controller: weightController, decoration: InputDecoration(labelText: "Weight kg")),
+            SizedBox(height: 20),
+            ElevatedButton(onPressed: calculate, child: Text("Calculate")),
+            SizedBox(height: 20),
+            Text(bmi == 0 ? "" : "Your BMI: ${bmi.toStringAsFixed(2)}")
+          ],
+        ),
+      ),
+    );
+  }
+}
